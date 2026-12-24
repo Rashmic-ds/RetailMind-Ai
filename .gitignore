@@ -1,0 +1,20 @@
+# Environment & Secrets
+.env
+
+# Local generated SQLite database (run `python setup_db.py --seed` to generate)
+database/*.db
+database/*.db-wal
+database/*.db-shm
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

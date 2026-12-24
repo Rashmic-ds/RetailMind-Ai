@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RetailMind AI — AI-Powered Retail Intelligence Platform</title>
+  <meta name="description" content="Think Smarter. Predict Better. Retail Smarter. AI-Powered Retail Demand Prediction, Inventory Optimization & Customer Intelligence Platform." />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <!-- Animated Loading Splash Screen -->
+  <div id="splash-screen" class="splash-screen">
+    <svg class="splash-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="spGrad" x1="6" y1="54" x2="58" y2="10" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#6366F1"/>
+          <stop offset="48%" stop-color="#8B5CF6"/>
+          <stop offset="82%" stop-color="#06B6D4"/>
+          <stop offset="100%" stop-color="#10B981"/>
+        </linearGradient>
+      </defs>
+      <rect x="2" y="2" width="60" height="60" rx="16" fill="#0F172A" stroke="url(#spGrad)" stroke-width="2.2"/>
+      <path d="M13 27h38l-4.6 21.2a4.2 4.2 0 0 1-4.1 3.3H21.7a4.2 4.2 0 0 1-4.1-3.3L13 27Z" fill="url(#spGrad)" fill-opacity="0.18" stroke="url(#spGrad)" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M21 27l6-11M41 27l-3.6-6.8" stroke="url(#spGrad)" stroke-width="2.4" stroke-linecap="round"/>
+      <path class="arrow-draw" d="M22 39l8.5-7 7 5.5L49 18" stroke="#38BDF8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M42.2 17.6H49.4V24.8" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle class="node-pulse" cx="22" cy="39" r="3" fill="#A78BFA"/>
+      <circle class="node-pulse" cx="30.5" cy="32" r="3" fill="#38BDF8"/>
+      <circle class="node-pulse" cx="37.5" cy="37.5" r="3" fill="#2DD4BF"/>
+      <circle cx="26" cy="45.5" r="2.3" fill="#818CF8"/>
+    </svg>
+    <div class="splash-title">RetailMind AI</div>
+    <div class="splash-sub">Think Smarter. Predict Better. Retail Smarter.</div>
+    <div class="splash-bar"><span></span></div>
+  </div>
+
+  <!-- Login Root -->
+  <div id="login-root" class="hidden"></div>
+
+  <!-- Authenticated Application Shell -->
+  <div id="app-root" class="app-shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <a href="#overview" class="brand-link" id="brand-home-link">
+          <div id="sidebar-logo-slot"></div>
+          <div class="brand-text-wrap">
+            <div class="brand-name">RetailMind <span class="brand-ai-pill">AI</span></div>
+            <div class="brand-tag">Intelligence Suite</div>
+          </div>
+        </a>
+        <button id="sidebar-collapse-btn" class="sidebar-toggle" title="Toggle sidebar">
+          <i data-lucide="panel-left-close"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-db-pill" id="sidebar-db-pill" title="Active database engine">
+          <span class="db-dot" id="sidebar-db-dot"></span>
+          <span id="sidebar-db-label">Checking database...</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="top-header">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div>
+            <div class="header-greeting" id="header-greeting">Welcome back</div>
+            <div class="header-date" id="header-date"></div>
+          </div>
+        </div>
+
+        <div class="header-search-wrap">
+          <i data-lucide="search" class="header-search-icon"></i>
+          <input id="global-search-input" class="header-search" type="search" placeholder="Search products, customers, stores..." autocomplete="off" />
+          <div id="global-search-dropdown" class="search-dropdown hidden"></div>
+        </div>
+
+        <div class="header-right">
+          <button id="theme-toggle-btn" class="icon-btn" title="Switch light / dark theme">
+            <i data-lucide="moon" id="theme-icon"></i>
+          </button>
+          <div style="position:relative">
+            <button id="notif-btn" class="icon-btn" title="Notifications">
+              <i data-lucide="bell"></i>
+              <span id="notif-count" class="notif-badge-dot hidden">0</span>
+            </button>
+            <div id="notif-popover" class="notif-popover hidden"></div>
+          </div>
+          <div class="user-pill" id="user-profile-pill" title="Account settings">
+            <div class="user-avatar" id="header-avatar">RM</div>
+            <div class="user-meta">
+              <div class="u-name" id="header-user-name">User</div>
+              <div class="u-role" id="header-user-role">Analyst</div>
+            </div>
+          </div>
+          <button id="logout-btn" class="icon-btn" title="Sign out">
+            <i data-lucide="log-out"></i>
+          </button>
+        </div>
+      </header>
+
+      <main id="page-content" class="page-content"></main>
+    </div>
+  </div>
+
+  <!-- Toast & Modal Roots -->
+  <div id="toast-container" class="toast-container"></div>
+  <div id="modal-root"></div>
+
+  <!-- Core Scripts -->
+  <script src="/js/logo.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/charts.js"></script>
+
+  <!-- Page Modules -->
+  <script src="/js/pages/login.js"></script>
+  <script src="/js/pages/overview.js"></script>
+  <script src="/js/pages/sales.js"></script>
+  <script src="/js/pages/forecasting.js"></script>
+  <script src="/js/pages/inventory.js"></script>
+  <script src="/js/pages/customers.js"></script>
+  <script src="/js/pages/pricing.js"></script>
+  <script src="/js/pages/discovery.js"></script>
+  <script src="/js/pages/risk.js"></script>
+  <script src="/js/pages/assistant.js"></script>
+  <script src="/js/pages/simulator.js"></script>
+  <script src="/js/pages/recommendations.js"></script>
+  <script src="/js/pages/reports.js"></script>
+  <script src="/js/pages/settings.js"></script>
+
+  <!-- Router & Bootstrap -->
+  <script src="/js/app.js"></script>
+</body>
+</html>

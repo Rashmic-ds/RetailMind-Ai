@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="mGrad" x1="6" y1="54" x2="58" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="48%" stop-color="#8B5CF6"/>
+      <stop offset="82%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="mSurface" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <filter id="mGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#mSurface)" stroke="url(#mGrad)" stroke-width="2"/>
+  <path d="M13 27h38l-4.6 21.2a4.2 4.2 0 0 1-4.1 3.3H21.7a4.2 4.2 0 0 1-4.1-3.3L13 27Z" fill="url(#mGrad)" fill-opacity="0.16" stroke="url(#mGrad)" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M21 27l6-11M41 27l-3.6-6.8" stroke="url(#mGrad)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M22 39l8.5-7 7 5.5L49 18" stroke="#38BDF8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#mGlow)"/>
+  <path d="M42.2 17.6H49.4V24.8" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#mGlow)"/>
+  <path d="M22 39l4 6.5 11.5-8M30.5 32l-4.5 13.5" stroke="#A78BFA" stroke-width="1.3" stroke-opacity="0.75"/>
+  <circle cx="22" cy="39" r="3" fill="#A78BFA" stroke="#0F172A" stroke-width="1.2"/>
+  <circle cx="30.5" cy="32" r="3" fill="#38BDF8" stroke="#0F172A" stroke-width="1.2"/>
+  <circle cx="37.5" cy="37.5" r="3" fill="#2DD4BF" stroke="#0F172A" stroke-width="1.2"/>
+  <circle cx="26" cy="45.5" r="2.4" fill="#818CF8"/>
+</svg>
