@@ -97,6 +97,11 @@ def overview():
 @bp.post("/retrain")
 @require_roles("admin", "manager")
 def retrain():
-    from backend.ml.forecasting import run_demand_forecasting
-    metrics = run_demand_forecasting()
-    return jsonify({"message": "Demand forecasting models retrained successfully.", "metrics": metrics})
+    try:
+        from backend.ml.forecasting import run_demand_forecasting
+        metrics = run_demand_forecasting()
+        return jsonify({"message": "Demand forecasting models retrained successfully.", "metrics": metrics})
+    except ImportError:
+        return jsonify({
+            "error": "Live model retraining requires local ML dependencies (requirements-ml.txt). Serving pre-trained XGBoost & Random Forest forecasts."
+        }), 400

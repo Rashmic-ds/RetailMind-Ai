@@ -9,6 +9,7 @@ and ALLOW_SQLITE_FALLBACK=true — transparently reported via get_db_info().
 from __future__ import annotations
 
 import logging
+import os
 import re
 import sqlite3
 import threading
@@ -87,7 +88,15 @@ def init_engine(force: bool = False) -> str:
         else:
             _fallback_reason = "DATABASE_URL is not configured; using SQLite local mirror."
 
-        Path(Config.SQLITE_PATH).parent.mkdir(parents=True, exist_ok=True)
+        sqlite_target = Path(Config.SQLITE_PATH)
+        if os.getenv("VERCEL") and not Config.DATABASE_URL:
+            tmp_db = Path("/tmp/retailmind_local.db")
+            if not tmp_db.exists() and sqlite_target.exists():
+                import shutil
+                shutil.copy2(sqlite_target, tmp_db)
+            Config.SQLITE_PATH = str(tmp_db)
+        else:
+            sqlite_target.parent.mkdir(parents=True, exist_ok=True)
         _active_engine = "sqlite"
         logger.info("Active database engine: sqlite (%s)", Config.SQLITE_PATH)
         return _active_engine
